@@ -30,6 +30,9 @@ target_link_libraries(c200-studio PRIVATE c200-studio_core)
 
 # The tests load the real Main.qml, so they carry the resources too.
 enable_testing()
+add_test(NAME papercraft_tests COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/papercraft_tests.sh"
+  "${CMAKE_CURRENT_SOURCE_DIR}/share/install-papercraft")
+set_tests_properties(papercraft_tests PROPERTIES SKIP_RETURN_CODE 77)
 foreach(suite IN ITEMS camera desktop window)
   add_executable(${suite}_tests tests/${suite}_tests.cpp src/resources.qrc)
   target_link_libraries(${suite}_tests PRIVATE c200-studio_core Qt6::Test)
@@ -43,5 +46,6 @@ include(GNUInstallDirs)
 install(TARGETS c200-studio RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES share/c200-studio.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES share/c200-studio.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES share/install-papercraft share/c200-studio.svg.tpl DESTINATION ${CMAKE_INSTALL_DATADIR}/c200-studio)
 install(FILES LICENSE NOTICE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/c200-studio)
 install(FILES vendor/c200/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/c200-studio RENAME LICENSE-c200-tools)

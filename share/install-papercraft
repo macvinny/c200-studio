@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+
+(( EUID != 0 )) || exit 0
+command -v omarchy >/dev/null || exit 0
+
+# Older Omarchy releases may not have named icon sets.
+active_set=$(omarchy icons current --id 2>/dev/null) || exit 0
+[[ -n "$active_set" ]] || exit 0
+
+papercraft="$HOME/.config/omarchy/icons/papercraft"
+mkdir -p -- "$papercraft"
+static_icon="$papercraft/c200-studio.svg"
+template="$papercraft/c200-studio.svg.tpl"
+if [[ ! -e "$static_icon" && ! -L "$static_icon" && ! -e "$template" && ! -L "$template" ]]; then
+    source_dir=$(dirname -- "${BASH_SOURCE[0]}")
+    cp --update=none -- "$source_dir/c200-studio.svg.tpl" "$template"
+fi
+
+if [[ "$active_set" == papercraft ]]; then
+    omarchy theme set icons
+fi
