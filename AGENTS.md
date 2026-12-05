@@ -60,6 +60,6 @@ The device reports HDR (called Optimize Brightness in AnkerWork) as always enabl
 
 1. Bump `VERSION` and commit the changes. It sets the app and package versions. Push an annotated tag matching `VERSION` with a `v` prefix.
 2. Wait for the tag's **Test Arch package** workflow. Download its `arch-x86_64` artifact into a fresh release directory with `gh run download <run-id> -n arch-x86_64 -D <directory>`. Use the CI artifact for releases so the archive contains the tagged code and package metadata from a clean build.
-3. In the download directory, run `sha256sum -c SHA256SUMS`. Check both `.BUILDINFO` and `.PKGINFO` with `bsdtar -xOf c200-studio-x86_64.pkg.tar.zst .BUILDINFO .PKGINFO`. From the checkout, publish with `gh release create <tag> --verify-tag --generate-notes <directory>/c200-studio-x86_64.pkg.tar.zst <directory>/SHA256SUMS`. Confirm the README download URL resolves to the uploaded asset.
+3. In the download directory, run `sha256sum -c SHA256SUMS`. Check both `.BUILDINFO` and `.PKGINFO` with `bsdtar -xOf c200-studio-x86_64.pkg.tar.zst .BUILDINFO .PKGINFO`. From the checkout, publish with `gh release create <tag> --verify-tag --title <version> --generate-notes <directory>/c200-studio-x86_64.pkg.tar.zst <directory>/SHA256SUMS`. Confirm the README download URL resolves to the uploaded asset.
 
 For local package testing, run `bin/package` on up-to-date Arch x86_64 with `base-devel`, CMake, Qt 6 Base, Declarative, Multimedia, Multimedia FFmpeg, SVG, and Wayland. It runs the offscreen tests and writes the package and checksum to `dist/`.

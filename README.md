@@ -9,8 +9,7 @@ Adjust the Anker PowerConf C200 on Linux. See changes in the live preview. The a
 For up-to-date Arch or Omarchy on x86_64. Run the same command to update, then reopen the app.
 
 ```sh
-curl -fLO https://github.com/macvinny/c200-studio/releases/latest/download/c200-studio-x86_64.pkg.tar.zst &&
-  sudo pacman -U ./c200-studio-x86_64.pkg.tar.zst
+curl -fLO https://github.com/macvinny/c200-studio/releases/latest/download/c200-studio-x86_64.pkg.tar.zst && sudo pacman -U ./c200-studio-x86_64.pkg.tar.zst
 ```
 
 Open **C200 Studio** from the launcher or run `c200-studio`.
