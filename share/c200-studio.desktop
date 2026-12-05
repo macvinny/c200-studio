@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=C200 Studio
+Name[ar]=C200 Studio
+Name[da]=C200 Studio
+Name[pt_BR]=C200 Studio
+Comment=Preview and adjust the Anker PowerConf C200
+Comment[ar]=معاينة وضبط كاميرا Anker PowerConf C200
+Comment[da]=Se og justér Anker PowerConf C200
+Comment[pt_BR]=Veja e ajuste a câmera Anker PowerConf C200
+Exec=c200-studio
+Icon=c200-studio
+Terminal=false
+Categories=AudioVideo;Video;
+StartupWMClass=c200-studio
