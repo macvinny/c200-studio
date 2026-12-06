@@ -31,8 +31,17 @@ icon_dir="$HOME/.config/omarchy/icons/papercraft"
 cmp "${installer%/*}/c200-studio.svg.tpl" "$icon_dir/c200-studio.svg.tpl"
 grep -Fxq "theme set icons" "$ICON_LOG"
 
-# Reinstalling preserves custom templates and does not switch icon sets.
+# Replace only the previous stock icon and save a recovery copy.
 export ACTIVE_SET=arcade
+old_template="${BASH_SOURCE[0]%/*}/fixtures/papercraft-0.1.1.svg.tpl"
+cp -- "$old_template" "$icon_dir/c200-studio.svg.tpl"
+bash "$installer"
+cmp "${installer%/*}/c200-studio.svg.tpl" "$icon_dir/c200-studio.svg.tpl"
+backups=("$icon_dir"/c200-studio.svg.tpl.bak.*)
+test "${#backups[@]}" -eq 1
+cmp "$old_template" "${backups[0]}"
+
+# Reinstalling preserves custom templates and does not switch icon sets.
 printf 'Personal template\n' > "$icon_dir/c200-studio.svg.tpl"
 bash "$installer"
 grep -Fxq 'Personal template' "$icon_dir/c200-studio.svg.tpl"

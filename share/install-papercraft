@@ -12,9 +12,23 @@ papercraft="$HOME/.config/omarchy/icons/papercraft"
 mkdir -p -- "$papercraft"
 static_icon="$papercraft/c200-studio.svg"
 template="$papercraft/c200-studio.svg.tpl"
-if [[ ! -e "$static_icon" && ! -L "$static_icon" && ! -e "$template" && ! -L "$template" ]]; then
-    source_dir=$(dirname -- "${BASH_SOURCE[0]}")
-    cp --update=none -- "$source_dir/c200-studio.svg.tpl" "$template"
+source_dir=$(dirname -- "${BASH_SOURCE[0]}")
+packaged_template="$source_dir/c200-studio.svg.tpl"
+if [[ ! -e "$static_icon" && ! -L "$static_icon" && ! -L "$template" ]]; then
+    if [[ ! -e "$template" ]]; then
+        cp --update=none -- "$packaged_template" "$template"
+    elif [[ -f "$template" ]]; then
+        checksum=$(sha256sum < "$template")
+        # Replace only the exact stock template shipped in 0.1.1.
+        if [[ "${checksum%% *}" == 1345720add72ed41dd379dd6ca14f0702f263b313b0f327c23db2b0e768d1bf6 ]]; then
+            replacement=$(mktemp "$papercraft/.c200-studio.XXXXXX")
+            trap 'rm -f -- "$replacement"' EXIT
+            cp -p --update=none -- "$template" "$template.bak.$(date +%s)"
+            cp -- "$packaged_template" "$replacement"
+            chmod --reference="$template" "$replacement"
+            mv -T -- "$replacement" "$template"
+        fi
+    fi
 fi
 
 if [[ "$active_set" == papercraft ]]; then
